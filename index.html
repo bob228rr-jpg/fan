@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$FANGIRL - Troll Fan Girl Token</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: #ffe4f0;
+            color: #000;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+            background:
+                    radial-gradient(circle at 20% 50%, rgba(255, 182, 193, 0.4) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 50%, rgba(255, 105, 180, 0.4) 0%, transparent 50%),
+                    linear-gradient(135deg, #ffb3d9 0%, #ff69b4 50%, #ff1493 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                    repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.05) 10px, rgba(255, 255, 255, 0.05) 20px);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-image {
+            width: 320px;
+            height: 320px;
+            margin: 0 auto 30px;
+            animation: float 3s ease-in-out infinite;
+            border: 5px solid #fff;
+            border-radius: 50%;
+            box-shadow:
+                    0 0 0 5px #ff69b4,
+                    0 0 0 10px #fff,
+                    0 10px 30px rgba(255, 20, 147, 0.4),
+                    inset 0 0 20px rgba(255, 255, 255, 0.3);
+            background: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg) translate(-50%, -50%); }
+            100% { transform: rotate(360deg) translate(-50%, -50%); }
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(-3deg); }
+            50% { transform: translateY(-8px) rotate(0deg); }
+            75% { transform: translateY(-20px) rotate(3deg); }
+        }
+
+        .token-name {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow:
+                    3px 3px 0 #fff,
+                    6px 6px 0 rgba(255, 20, 147, 0.3);
+            letter-spacing: 2px;
+            transform: rotate(-1deg);
+            color: #fff;
+        }
+
+        .token-ticker {
+            font-size: 2.8rem;
+            color: #ffeb3b;
+            margin-bottom: 20px;
+            transform: rotate(1deg);
+            text-decoration: underline wavy;
+            text-shadow:
+                    2px 2px 0 #ff1493,
+                    4px 4px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-tagline {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-style: italic;
+            transform: rotate(-0.5deg);
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            background: #fff;
+            padding: 30px;
+            border: 4px solid #ff69b4;
+            border-radius: 25px;
+            box-shadow:
+                    0 0 0 4px #fff,
+                    0 0 0 8px #ffb3d9,
+                    0 10px 30px rgba(255, 20, 147, 0.3);
+            transform: rotate(0.5deg);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 4px solid #fff;
+            font-family: 'Comic Sans MS', cursive;
+            text-transform: uppercase;
+            position: relative;
+            box-shadow:
+                    0 8px 0 rgba(0, 0, 0, 0.2),
+                    0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(4px);
+            box-shadow:
+                    0 4px 0 rgba(0, 0, 0, 0.2),
+                    0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ffeb3b 0%, #ffd700 100%);
+            color: #ff1493;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: #fff;
+        }
+
+        .btn-twitter {
+            background: linear-gradient(135deg, #1da1f2 0%, #0d8bd9 100%);
+            color: #fff;
+        }
+
+        /* Contract Address */
+        .contract-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .contract-box {
+            display: inline-block;
+            background: linear-gradient(135deg, #fff 0%, #ffe4f0 100%);
+            padding: 20px 35px;
+            border: 4px solid #ff69b4;
+            border-radius: 20px;
+            box-shadow:
+                    0 0 0 4px #fff,
+                    0 8px 20px rgba(255, 20, 147, 0.3);
+            position: relative;
+            transform: rotate(-1deg);
+        }
+
+        .contract-label {
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            color: #ff1493;
+        }
+
+        .contract-address {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff1493;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            transform: rotate(-1.5deg);
+            text-decoration: underline;
+            text-decoration-style: wavy;
+            text-decoration-color: #ff69b4;
+            color: #ff1493;
+        }
+
+        /* Block 1 - Who Is She */
+        .who-section {
+            background: linear-gradient(135deg, #ffb3d9 0%, #ffe4f0 100%);
+            position: relative;
+        }
+
+        .who-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                    radial-gradient(circle, #ff69b4 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .who-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 50px;
+            border: 5px solid #ff69b4;
+            border-radius: 30px;
+            line-height: 2;
+            font-size: 1.3rem;
+            box-shadow:
+                    0 0 0 5px #fff,
+                    0 0 0 10px #ffb3d9,
+                    0 15px 40px rgba(255, 20, 147, 0.3);
+            transform: rotate(0.5deg);
+            position: relative;
+        }
+
+        .who-content p {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #ffeb3b 0%, #ffd700 100%);
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-style: italic;
+            border: 2px solid #ff69b4;
+            color: #ff1493;
+        }
+
+        /* Photo Gallery Section */
+        .gallery-section {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            position: relative;
+        }
+
+        .gallery-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                    repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(255, 255, 255, 0.03) 15px, rgba(255, 255, 255, 0.03) 30px);
+            pointer-events: none;
+        }
+
+        .gallery-section .section-title {
+            color: #fff;
+            text-decoration-color: #ffeb3b;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border: 5px solid #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow:
+                    0 0 0 5px #ffeb3b,
+                    0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            background: #fff;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item:hover {
+            transform: rotate(3deg) scale(1.05);
+        }
+
+        .gallery-item:nth-child(even) {
+            transform: rotate(-2deg);
+        }
+
+        .gallery-item:nth-child(even):hover {
+            transform: rotate(-5deg) scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Block 2 - Her Room */
+        .room-section {
+            background: #ffe4f0;
+        }
+
+        .room-image {
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 25px;
+            overflow: hidden;
+            border: 6px solid #ff69b4;
+            box-shadow:
+                    0 0 0 6px #fff,
+                    0 0 0 12px #ffb3d9,
+                    0 20px 50px rgba(255, 20, 147, 0.4);
+            transform: rotate(-0.5deg);
+        }
+
+        .room-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Block 3 - Twitter Feed */
+        .twitter-section {
+            background: linear-gradient(135deg, #ffb3d9 0%, #ffe4f0 100%);
+        }
+
+        .tweets-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            gap: 25px;
+        }
+
+        .tweet {
+            background: #fff;
+            color: #000;
+            padding: 25px 30px 25px 50px;
+            border-radius: 20px;
+            border: 4px solid #ff69b4;
+            position: relative;
+            transition: transform 0.3s ease;
+            font-size: 1.2rem;
+            box-shadow:
+                    0 0 0 4px #fff,
+                    0 8px 20px rgba(255, 20, 147, 0.3);
+        }
+
+        .tweet:hover {
+            transform: translateX(8px) rotate(1deg);
+        }
+
+        .tweet::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            background: none;
+            border: 3px solid #ff1493;
+            border-radius: 50% 50% 0 50%;
+            transform: translateY(-50%) rotate(-45deg);
+        }
+
+        .tweet-text {
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Block 4 - Fan Club */
+        .fanclub-section {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            text-align: center;
+            position: relative;
+        }
+
+        .fanclub-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                    radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 70% 60%, rgba(255, 235, 59, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .fanclub-section .section-title {
+            color: #fff;
+            text-decoration-color: #ffeb3b;
+        }
+
+        .fanclub-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 60px 50px;
+            border: 6px solid #ffeb3b;
+            border-radius: 35px;
+            box-shadow:
+                    0 0 0 6px #fff,
+                    0 0 0 12px #ff69b4,
+                    0 20px 50px rgba(0, 0, 0, 0.3);
+            transform: rotate(-0.5deg);
+            position: relative;
+        }
+
+        .fanclub-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-decoration: underline wavy;
+            text-decoration-color: #ff1493;
+            color: #ff1493;
+        }
+
+        .fanclub-description {
+            font-size: 1.4rem;
+            line-height: 2;
+            margin-bottom: 40px;
+        }
+
+        .fanclub-cta {
+            display: inline-block;
+            padding: 22px 70px;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #ffeb3b 0%, #ffd700 100%);
+            color: #ff1493;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            border: 5px solid #ff69b4;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow:
+                    0 0 0 5px #fff,
+                    0 10px 30px rgba(255, 20, 147, 0.4);
+        }
+
+        .fanclub-cta:hover {
+            transform: translateY(4px) rotate(-2deg) scale(1.05);
+            box-shadow:
+                    0 0 0 5px #fff,
+                    0 6px 20px rgba(255, 20, 147, 0.4);
+        }
+
+        /* Sketch Hearts */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .heart {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        .heart svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(2px 2px 4px rgba(255, 20, 147, 0.3));
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 0.7;
+                transform: rotate(0deg);
+            }
+            100% {
+                top: 110%;
+                opacity: 0;
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .token-name {
+                font-size: 2.5rem;
+            }
+
+            .token-ticker {
+                font-size: 2rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.3rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .who-content,
+            .fanclub-content {
+                padding: 30px 25px;
+                font-size: 1.1rem;
+            }
+
+            .tweet {
+                font-size: 1rem;
+                padding: 20px 20px 20px 45px;
+            }
+
+            .btn {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+            }
+
+            .hero-image {
+                width: 220px;
+                height: 220px;
+            }
+
+            .contract-address {
+                font-size: 1rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Falling Sketch Hearts -->
+<div class="hearts" id="hearts"></div>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-image">
+            <img src="/images/hero.png" alt="Troll Fan Girl">
+        </div>
+        <h1 class="token-ticker">$FANGIRL</h1>
+        <h2 class="token-name">Troll Fan Girl</h2>
+        <p class="hero-tagline">the girl who fell in love with a meme.</p>
+
+        <div class="hero-description">
+            <p>She found trollface in 2008, never loved anything else since. She doesn't care about your charts or your portfolio. She doesn't care about anybody else cause she has him. A poorly drawn face from MS Paint, her man, her everything.</p>
+            <p>She found crypto because someone made a coin of her man, had no idea what crypto was. Just clicked buy, three times on the wrong token but she's not even mad because they all had his face.</p>
+        </div>
+
+        <div class="cta-buttons">
+            <a href="#" class="btn btn-primary">buy $FANGIRL</a>
+            <a href="https://x.com/trollfangirl" target="_blank" class="btn btn-twitter">twitter</a>
+        </div>
+
+        <div class="contract-section">
+            <div class="contract-box">
+                <div class="contract-label">Contract Address:</div>
+                <div class="contract-address">CA COMING SOON</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Block 1: Who Is She -->
+<section class="who-section">
+    <div class="container">
+        <h2 class="section-title">WHO IS SHE</h2>
+        <div class="who-content">
+            <p><span class="highlight">Others moved on, she moved in.</span> When the internet left trollface for pepe, doge, wojak — she stayed. Not as a fan, as something deeper. She calls him <br> <span class="highlight">"my man."</span> she writes him letters, she has a body pillow. she got a tattoo of him in a place she won't show you on twitter.</p>
+
+            <p>She doesn't need a real man cause she has four pixels and unconditional love.</p>
+
+            <p><span class="highlight">she's not down bad, she's down forever.</span></p>
+        </div>
+    </div>
+</section>
+
+<!-- Photo Gallery Section -->
+<section class="gallery-section">
+    <div class="container">
+        <h2 class="section-title">HER MANY MOODS</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="/images/pose1.png" alt="Fangirl pose 1">
+            </div>
+            <div class="gallery-item">
+                <img src="/images/pose2.png" alt="Fangirl pose 2">
+            </div>
+            <div class="gallery-item">
+                <img src="/images/pose3.png" alt="Fangirl pose 3">
+            </div>
+            <div class="gallery-item">
+                <img src="/images/pose4.png" alt="Fangirl pose 4">
+            </div>
+            <div class="gallery-item">
+                <img src="/images/pose5.png" alt="Fangirl pose 5">
+            </div>
+            <div class="gallery-item">
+                <img src="/images/pose6.png" alt="Fangirl pose 6">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Block 2: Her Room -->
+<section class="room-section">
+    <div class="container">
+        <h2 class="section-title">HER SHRINE</h2>
+        <div class="room-image">
+            <img src="/images/room.png" alt="Her Room">
+        </div>
+    </div>
+</section>
+
+<!-- Block 3: Twitter Feed -->
+<section class="twitter-section">
+    <div class="container">
+        <h2 class="section-title">HER THOUGHTS</h2>
+        <div class="tweets-container">
+            <div class="tweet">
+                <p class="tweet-text">"other girls want 6ft. i want 4 pixels."</p>
+            </div>
+            <div class="tweet">
+                <p class="tweet-text">"i don't care about the chart i care about him"</p>
+            </div>
+            <div class="tweet">
+                <p class="tweet-text">"don't post him, you don't love him like i do."</p>
+            </div>
+            <div class="tweet">
+                <p class="tweet-text">"why would you sell him"</p>
+            </div>
+            <div class="tweet">
+                <p class="tweet-text">"i got rugged 3 times but they all had his face so it's fine"</p>
+            </div>
+            <div class="tweet">
+                <p class="tweet-text">"you weren't there in 2008, you don't understand what we have."</p>
+            </div>
+            <div class="tweet">
+                <p class="tweet-text">"I'm not down bad, I'm down forever."</p>
+            </div>
+            <div class="tweet">
+                <p class="tweet-text">"he's not just a meme to me, he's the only one who never left."</p>
+            </div>
+            <div class="tweet">
+                <p class="tweet-text">"the tattoo? you can't see it on twitter."</p>
+            </div>
+            <div class="tweet">
+                <p class="tweet-text">"my portfolio is 100% him and i'm not diversifying"</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Block 4: Fan Club -->
+<section class="fanclub-section">
+    <div class="container">
+        <div class="fanclub-content">
+            <h2 class="fanclub-title">FAN CLUB</h2>
+            <div class="fanclub-description">
+                <p><strong>You're not buying a token, you're joining the fan club.</strong></p>
+                <p>This isn't a community, it's a support group for people who fell in love with a meme and never recovered. If you know, you know. And if you don't, she'll explain, for hours. Even if you didn't ask, she doesn't care.</p>
+            </div>
+            <a href="#" class="fanclub-cta">JOIN THE CLUB</a>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Sketch heart SVG templates
+    const heartSVGs = [
+        `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50,90 C50,90 10,60 10,35 C10,20 20,10 30,10 C40,10 45,20 50,25 C55,20 60,10 70,10 C80,10 90,20 90,35 C90,60 50,90 50,90 Z"
+                      fill="none" stroke="#ff1493" stroke-width="3"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`,
+        `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50,85 L15,45 C10,35 15,20 25,15 C35,10 45,15 50,25 C55,15 65,10 75,15 C85,20 90,35 85,45 Z"
+                      fill="none" stroke="#ff69b4" stroke-width="3"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`,
+        `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50,88 C45,80 12,55 15,35 C17,20 28,12 38,15 C45,17 48,22 50,28 C52,22 55,17 62,15 C72,12 83,20 85,35 C88,55 55,80 50,88 Z"
+                      fill="none" stroke="#ff1493" stroke-width="2.5"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`,
+        `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50,92 Q20,65 18,40 Q17,22 30,15 Q42,10 50,23 Q58,10 70,15 Q83,22 82,40 Q80,65 50,92"
+                      fill="none" stroke="#ffeb3b" stroke-width="3"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`,
+        `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50,90 C50,90 10,60 10,35 C10,20 20,10 30,10 C40,10 45,20 50,25 C55,20 60,10 70,10 C80,10 90,20 90,35 C90,60 50,90 50,90 Z"
+                      fill="none" stroke="#fff" stroke-width="2.5"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`
+    ];
+
+    // Create falling sketch hearts
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = heartSVGs[Math.floor(Math.random() * heartSVGs.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (Math.random() * 4 + 5) + 's';
+        heart.style.width = (Math.random() * 25 + 25) + 'px';
+        heart.style.height = heart.style.width;
+        document.getElementById('hearts').appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 10000);
+    }
+
+    // Create hearts periodically
+    setInterval(createHeart, 500);
+
+    // Initial hearts
+    for(let i = 0; i < 8; i++) {
+        setTimeout(createHeart, i * 150);
+    }
+</script>
+</body>
+</html>
